@@ -1,0 +1,11 @@
+# Archivos temporales de Word
+~$*.docx
+*.docx
+
+# Archivos de sistema
+Thumbs.db
+desktop.ini
+
+# Logs y otros
+*.log
+.DS_Store

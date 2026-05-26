@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Agent - KANANCE INGENIERÍA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.js"></script>
+    <!-- PDF.js library for free client-side processing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+</head>
+
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <div class="logo-placeholder">K</div>
+                <div class="brand-name">
+                    <span class="kanance">KANANCE</span>
+                    <span class="ingenieria">INGENIERÍA</span>
+                </div>
+            </div>
+            <nav class="side-nav">
+                <a href="#" class="nav-item active" data-view="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-view="ai-chat">
+                    <i data-lucide="message-square"></i>
+                    <span>Chat con IA</span>
+                </a>
+                <a href="#" class="nav-item" data-view="new-proposal">
+                    <i data-lucide="plus-circle"></i>
+                    <span>Nueva Propuesta</span>
+                </a>
+                <a href="#" class="nav-item" data-view="proposals">
+                    <i data-lucide="file-text"></i>
+                    <span>Mis Propuestas</span>
+                </a>
+                <a href="#" class="nav-item" data-view="settings">
+                    <i data-lucide="settings"></i>
+                    <span>Configuración</span>
+                </a>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar">CA</div>
+                <div class="user-info">
+                    <span class="user-name">Camilo Ávila</span>
+                    <span class="user-role">Ingeniero Senior</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 id="view-title">Dashboard</h1>
+                <div class="actions">
+                    <button class="btn btn-primary" id="create-btn">
+                        <i data-lucide="plus"></i> Crear Propuesta
+                    </button>
+                    <div class="theme-toggle">
+                        <i data-lucide="moon"></i>
+                    </div>
+                </div>
+            </header>
+
+            <section id="content-area" class="content-area">
+                <!-- Dashboard Statistics / Overview -->
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i data-lucide="sun"></i></div>
+                        <div class="stat-info">
+                            <h3>Propuestas</h3>
+                            <p class="stat-value">12</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i data-lucide="zap"></i></div>
+                        <div class="stat-info">
+                            <h3>KW Proyectados</h3>
+                            <p class="stat-value">45.2 kW</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="agent-input-section">
+                    <div class="card agent-card">
+                        <div class="agent-header">
+                            <i data-lucide="sparkles" class="pulse"></i>
+                            <h2>Consultar al Agente</h2>
+                        </div>
+                        <p>Describe los requerimientos del sistema o pega una cotización base:</p>
+                        <textarea id="ai-input"
+                            placeholder="Ej: Necesito un sistema híbrido para una bomba de 7.5kW con respaldo de 1 hora..."></textarea>
+
+                        <div class="upload-grid">
+                            <div class="file-upload-card" id="upload-bill">
+                                <i data-lucide="file-digit"></i>
+                                <span>Subir Recibo Luz (PDF)</span>
+                                <input type="file" id="bill-input" accept="application/pdf" hidden>
+                            </div>
+                            <div class="file-upload-card" id="upload-project">
+                                <i data-lucide="file-text"></i>
+                                <span>Subir Proyecto (PDF)</span>
+                                <input type="file" id="project-input" accept="application/pdf" hidden>
+                            </div>
+                        </div>
+
+                        <div id="extraction-status" class="extraction-status hidden">
+                            <span class="loading-spinner"></span> <span id="status-text">Analizando PDF...</span>
+                        </div>
+
+                        <div class="agent-actions">
+                            <button class="btn btn-primary" id="analyze-btn">
+                                <i data-lucide="cpu"></i> Analizar Requerimientos
+                            </button>
+                            <button class="btn btn-secondary" id="use-example-btn">
+                                <i data-lucide="file-code"></i> Usar Ejemplo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="knowledge-base-section">
+                    <div class="card knowledge-card">
+                        <div class="knowledge-header">
+                            <i data-lucide="brain-circuit"></i>
+                            <h2>Base de Conocimiento Actualizada</h2>
+                        </div>
+                        <div id="knowledge-list" class="knowledge-list">
+                            <p class="empty-knowledge">Aún no hay datos procesados. Sube un PDF para alimentar al
+                                agente.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-proposals">
+                    <h2>Propuestas Recientes</h2>
+                    <div class="proposal-table-container">
+                        <table class="proposal-table">
+                            <thead>
+                                <tr>
+                                    <th>Cód.</th>
+                                    <th>Cliente</th>
+                                    <th>Tipo</th>
+                                    <th>Inversión</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>CO022-26-1</td>
+                                    <td>Conjunto Compar</td>
+                                    <td><span class="badge hybrid">Híbrido</span></td>
+                                    <td>53.6 M COP</td>
+                                    <td><span class="badge active">Borrador</span></td>
+                                    <td><button class="btn btn-icon"><i data-lucide="eye"></i></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals / Wizards -->
+    <div id="proposal-wizard" class="modal hidden">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h2>Generador de Propuesta Técnica</h2>
+                <button class="close-modal">&times;</button>
+            </header>
+            <div class="wizard-steps">
+                <div class="step active" data-step="1">1. Cliente</div>
+                <div class="step" data-step="2">2. Sistema</div>
+                <div class="step" data-step="3">3. Componentes</div>
+                <div class="step" data-step="4">4. Resumen</div>
+            </div>
+            <div class="modal-body" id="wizard-body">
+                <!-- Step content injected here -->
+            </div>
+            <footer class="modal-footer">
+                <button class="btn btn-secondary" id="prev-step">Anterior</button>
+                <button class="btn btn-primary" id="next-step">Siguiente</button>
+            </footer>
+        </div>
+    </div>
+
+    <script src="js/proposal_logic.js"></script>
+    <script src="js/pdf_processor.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
